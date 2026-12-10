@@ -33,6 +33,10 @@ def check_line(line):
         raise ValueError("line must be a single line")
     if "session has expired" not in line.lower():
         raise ValueError("line must rewrite the expired-session notice")
+    if "log in" not in line.lower():
+        raise ValueError("line must keep the notice's ask to log in again")
+    if line[-1] != ".":
+        raise ValueError("line must end with a full stop so the punchline lands")
     return line
 
 
